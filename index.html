@@ -32,6 +32,7 @@
     max-width:480px;
     margin:0 auto;
     min-height:100vh;
+    min-height:100dvh;
     background:var(--card);
     box-shadow:0 0 24px rgba(0,0,0,0.05);
     display:flex;
@@ -118,6 +119,21 @@
   .urgent-list ul{margin:0;padding-left:20px;}
   .urgent-list li{font-size:14px;color:var(--text);margin-bottom:12px;}
   .urgent-note{font-size:12.5px;color:var(--text-sub);}
+
+  /* smartphone-only: keep the start screen and safety-check screen's buttons
+     within the first viewport (no forced spacer, tightened spacing) */
+  @media (max-width:480px){
+    #screen-start, #screen-urgent{
+      padding-top:20px;
+      padding-bottom:calc(16px + env(safe-area-inset-bottom));
+    }
+    #screen-start .badge, #screen-urgent .badge{margin-bottom:10px;}
+    #screen-start h1, #screen-urgent h1{margin-bottom:6px;}
+    #screen-urgent #urgentIntro{line-height:1.55;margin-bottom:12px;}
+    #screen-start .card-box{padding:14px 16px;}
+    #screen-urgent .urgent-list{padding:12px 14px 2px;margin-bottom:14px;}
+    #screen-urgent .urgent-list li{margin-bottom:8px;}
+  }
 
   /* STEP1 concerns */
   .concern-count{font-size:13px;color:var(--pink-dark);font-weight:700;margin-bottom:12px;}
@@ -339,7 +355,6 @@
     <div class="urgent-list">
       <ul id="urgentItems"></ul>
     </div>
-    <div class="spacer"></div>
     <div class="foot-actions">
       <button class="btn btn-primary" id="urgentSafeBtn"></button>
       <button class="btn btn-caution" id="urgentConcernBtn"></button>
@@ -367,7 +382,6 @@
       <p>・結果はその場で確認できます</p>
     </div>
     <p class="card-box" id="clinicIntro" style="display:none;"></p>
-    <div class="spacer"></div>
     <div class="foot-actions">
       <button class="btn btn-primary" id="startBeginBtn">診断をはじめる</button>
     </div>
